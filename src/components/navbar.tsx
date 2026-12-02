@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import LanguageSelect from '@/components/common/language-select';
 import Button from '@/components/common/overridden/button';
 import { NAV_ITEMS } from '@/constants/content.constant';
 import { useCommonTranslation } from '@/hooks';
@@ -37,18 +38,22 @@ export default function Navbar() {
             )}
           </Link>
         </div>
-        <nav className="hidden items-center gap-6 md:flex">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="font-medium text-background text-sm transition-colors hover:text-background/60"
-            >
-              {commonTrans(item.label)}
-            </Link>
-          ))}
-        </nav>
+        <div className="hidden items-center gap-6 md:flex">
+          <nav className="flex items-center gap-6">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="font-medium text-background text-sm transition-colors hover:text-background/60"
+              >
+                {commonTrans(item.label)}
+              </Link>
+            ))}
+          </nav>
+          <LanguageSelect className="border-background/40 text-background" />
+        </div>
         <div className="flex items-center gap-2 md:hidden">
+          <LanguageSelect className="border-background/40 text-background" />
           <Button
             size="icon-sm"
             onClick={() => setOpen((s) => !s)}
