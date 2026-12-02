@@ -1,9 +1,11 @@
 'use client';
 
-import { Maximize2, RefreshCw } from 'lucide-react';
+import axios from 'axios';
+import { Home, Maximize2, RefreshCw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from '@/i18n/navigation';
 import type { Album, Image as GalleryImage } from './album.type';
 
 const SLIDE_DURATION_MS = 7000;
@@ -36,12 +38,12 @@ function resolveUrl(path: string) {
 }
 
 async function loadSlides() {
-  const response = await fetch('/api/gallery/landing-page');
-  if (!response.ok) {
-    throw new Error('Unable to load the gallery.');
-  }
-
-  const albums = (await response.json()) as Album[];
+  const response = await axios.get<Album[]>('/api/gallery/landing-page', {
+    params: {
+      href: 'slideshow',
+    },
+  });
+  const albums = response.data;
   return shuffle(
     albums.flatMap((album) =>
       album.images.map((image) => ({ image, albumName: album.name })),
@@ -187,6 +189,15 @@ export default function SlideshowPage() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <Link
+        href="/"
+        aria-label="Go to home page"
+        className="absolute bottom-5 left-5 z-10 flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-4 py-2 text-sm text-white/90 backdrop-blur-md transition-colors hover:bg-black/60"
+      >
+        <Home className="size-4" />
+        Home
+      </Link>
 
       {!isFullscreen && (
         <button
