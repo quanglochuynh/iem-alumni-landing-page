@@ -28,13 +28,11 @@ function shuffle<T>(items: T[]) {
   return shuffled;
 }
 
+const BUCKET_URL = process.env.NEXT_PUBLIC_R2_BASE_URL;
+
 function resolveUrl(path: string) {
   if (/^https?:\/\//.test(path)) return path;
-
-  const baseUrl = process.env.NEXT_PUBLIC_R2_BASE_URL;
-  if (!baseUrl) return path.startsWith('/') ? path : `/${path}`;
-
-  return `${baseUrl.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+  return `${BUCKET_URL}/${path.replace(/^\//, '')}`;
 }
 
 async function loadSlides() {

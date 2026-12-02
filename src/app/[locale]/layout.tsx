@@ -69,11 +69,7 @@ export default async function RootLayout({ children, params }: ILocaleParams) {
   return (
     <html lang={locale}>
       <head>
-        <meta
-          property="og:image"
-          content="/wiema-cover.webp"
-          key={'og:image'}
-        />
+        <meta property="og:image" content="/2026-cover.jpg" key={'og:image'} />
         <meta property="og:image:width" content="512" />
         <meta property="og:image:height" content="512" />
         <meta name="mobile-web-app-capable" content="yes" />
